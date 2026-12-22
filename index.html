@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City of Joy: A Heritage Walk for Michelle &amp; Sumedh</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display, Cormorant Garamond, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#FBF7F0',
+                        parchmentDark: '#F2EAE0',
+                        terracotta: '#A84B32',
+                        terracottaDark: '#873A25',
+                        gold: '#C59B27',
+                        goldLight: '#E5CA7B',
+                        indigoHooghly: '#1B2A4A',
+                        indigoLight: '#283C63',
+                        charcoal: '#2B2623'
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FBF7F0;
+            color: #2B2623;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            background-image:
+                radial-gradient(rgba(197, 155, 39, 0.09) 1px, transparent 0),
+                radial-gradient(rgba(168, 75, 50, 0.04) 1px, transparent 0);
+            background-size: 32px 32px, 18px 18px;
+            background-position: 0 0, 9px 9px;
+        }
+
+        .ornate-border {
+            border: 1px solid rgba(197, 155, 39, 0.55);
+            box-shadow:
+                0 12px 30px rgba(27, 42, 74, 0.07),
+                inset 0 0 0 4px #FBF7F0,
+                inset 0 0 0 5px rgba(168, 75, 50, 0.22);
+        }
+
+        .medallion-frame {
+            box-shadow:
+                0 16px 36px rgba(168, 75, 50, 0.18),
+                0 0 0 1px rgba(197, 155, 39, 0.65);
+        }
+
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: '';
+            height: 1px;
+            width: 72px;
+            background: linear-gradient(90deg, transparent, #C59B27, transparent);
+        }
+
+        .filter-pill.active {
+            background-color: #1B2A4A;
+            color: #FBF7F0;
+            border-color: #1B2A4A;
+        }
+
+        .landmark-card {
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .landmark-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 36px rgba(31, 51, 74, 0.12);
+            border-color: rgba(184, 93, 67, 0.55);
+        }
+        .postcard-art svg {
+            transition: transform 0.5s ease;
+        }
+        .landmark-card:hover .postcard-art svg {
+            transform: scale(1.03);
+        }
+
+        /* Subtle scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .landmark-card { break-inside: avoid; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-indigoHooghly">
+
+<!-- ==========================================
+     STICKY NAVIGATION (No Map Link)
+=========================================== -->
+<header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-gold/30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="#top" class="font-display font-bold text-lg sm:text-xl text-indigoHooghly tracking-wide">
+            Michelle <span class="text-terracotta">&amp;</span> Sumedh
+        </a>
+        <nav class="flex items-center gap-5 sm:gap-7 font-sans text-[11px] tracking-widest uppercase text-charcoal/80">
+            <a href="#soul" class="hover:text-terracotta transition-colors">Soul of Kolkata</a>
+            <a href="#landmarks" class="hover:text-terracotta transition-colors">Browse Landmarks</a>
+            <a href="#itinerary" class="hover:text-terracotta transition-colors">View Drive Pass Route</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ==========================================
+     1. HERO & PORTRAIT MEDALLIONS
+=========================================== -->
+<section id="top" class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div class="max-w-5xl mx-auto text-center">
+        <!-- Dual Ornate Circular Heirloom Portrait Medallions ABOVE 'City of Joy' -->
+        <div class="flex flex-col items-center justify-center mb-8">
+            <div class="relative flex items-center justify-center">
+                <!-- Michelle Portrait Medallion (Left) -->
+                <figure class="flex flex-col items-center -mr-5 sm:-mr-6 z-10">
+                    <div class="relative w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-full p-2 bg-gradient-to-br from-goldLight via-gold to-terracotta medallion-frame">
+                        <div class="w-full h-full rounded-full overflow-hidden border-[3px] border-parchment bg-parchmentDark">
+                            <img
+                                    src="images/Michelle.jpg"
+                                    alt="Portrait of Michelle"
+                                    class="w-full h-full object-cover object-top"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/320x320/F2EAE0/1B2A4A?text=Michelle';"
+                            >
+                        </div>
+                    </div>
+                    <figcaption class="mt-3 font-display italic text-lg sm:text-xl font-semibold text-indigoHooghly tracking-wide">
+                        Michelle
+                    </figcaption>
+                </figure>
+
+                <!-- Decorative Antique-Gold Heart / Compass Accent Between Them -->
+                <div class="relative z-20 -mt-7 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-parchment border-2 border-gold shadow-lg flex items-center justify-center text-terracotta" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" stroke="#C59B27" stroke-width="1.2" opacity="0.55"/>
+                        <path d="M12 20.35L10.55 19.03C5.4 14.36 2 11.28 2 7.5C2 4.42 4.42 2 7.5 2C9.24 2 10.91 2.81 12 4.09C13.09 2.81 14.76 2 16.5 2C19.58 2 22 4.42 22 7.5C22 11.28 18.6 14.36 13.45 19.04L12 20.35Z" fill="#A84B32" transform="scale(0.55) translate(9.8, 10.2)"/>
+                    </svg>
+                </div>
+
+                <!-- Sumedh Portrait Medallion (Right) -->
+                <figure class="flex flex-col items-center -ml-5 sm:-ml-6 z-10">
+                    <div class="relative w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-full p-2 bg-gradient-to-br from-terracotta via-gold to-goldLight medallion-frame">
+                        <div class="w-full h-full rounded-full overflow-hidden border-[3px] border-parchment bg-parchmentDark">
+                            <img
+                                    src="images/Bhaiti.jpg"
+                                    alt="Portrait of Sumedh"
+                                    class="w-full h-full object-cover object-top"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/320x320/F2EAE0/1B2A4A?text=Sumedh';"
+                            >
+                        </div>
+                    </div>
+                    <figcaption class="mt-3 font-display italic text-lg sm:text-xl font-semibold text-indigoHooghly tracking-wide">
+                        Sumedh
+                    </figcaption>
+                </figure>
+            </div>
+
+            <!-- Exact Welcome Message Below the Medallions -->
+            <p class="inline-block font-sans text-[11px] sm:text-xs uppercase tracking-[0.2em] text-terracotta bg-parchmentDark border border-gold/55 px-5 py-2.5 rounded-full mt-5 shadow-sm">
+                A very warm welcome to Michelle on her first-ever journey to Kolkata
+            </p>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-indigoHooghly leading-tight mb-3">
+            City of Joy
+        </h1>
+        <p class="font-display italic text-2xl sm:text-3xl text-terracotta mb-6">
+            A Heritage Walk for Michelle &amp; Sumedh
+        </p>
+        <div class="ornament-divider mb-8">
+            <span class="text-gold text-base">&#10022;</span>
+        </div>
+
+        <!-- Summary Badges -->
+
+
+        <!-- Action Buttons -->
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4 no-print">
+            <a href="#landmarks" class="px-7 py-3.5 rounded-full bg-terracotta text-parchment font-sans text-xs uppercase tracking-widest font-medium hover:bg-terracottaDark transition-all shadow-md">
+                Browse Landmarks
+            </a>
+            <a href="#itinerary" class="px-7 py-3.5 rounded-full border border-indigoHooghly text-indigoHooghly font-sans text-xs uppercase tracking-widest font-medium hover:bg-indigoHooghly hover:text-parchment transition-all">
+                View Drive Pass Route
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     2. THE SOUL OF KOLKATA (7 CATEGORIES)
+=========================================== -->
+<section id="soul" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-parchmentDark/75 border-y border-gold/25">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12 reveal">
+            <p class="font-sans text-xs uppercase tracking-[0.25em] text-terracotta mb-2">Chapter I &bull; Living Culture</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-indigoHooghly">Soul Of Kolkata</h2>
+            <div class="ornament-divider mt-4">
+                <span class="text-gold text-sm">&#10040;</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+            <article class="p-7 rounded-2xl bg-parchment border border-gold/35 shadow-sm">
+                <span class="font-sans text-[11px] uppercase tracking-widest text-terracotta font-semibold">01 &bull; Passion</span>
+                <h3 class="font-display text-2xl font-bold text-indigoHooghly mt-2 mb-3">Football Fever &amp; The Maidan</h3>
+                <p class="text-lg text-charcoal/85 leading-relaxed">
+                    Across the green expanse of the Maidan, football is a birthright. Bengalis cherish the rivalry, legacy, and Sunday matchday energy as living family folklore passed from grandparents to grandchildren.
+                </p>
+            </article>
+            <article class="p-7 rounded-2xl bg-parchment border border-gold/35 shadow-sm">
+                <span class="font-sans text-[11px] uppercase tracking-widest text-terracotta font-semibold">02 &bull; Melody</span>
+                <h3 class="font-display text-2xl font-bold text-indigoHooghly mt-2 mb-3">Rabindra Sangeet</h3>
+                <p class="text-lg text-charcoal/85 leading-relaxed">
+                    Rabindranath Tagore&rsquo;s songs anchor every season of life. Bengalis cherish them as daily emotion, memory, and grace &mdash; humming through monsoon rains, quiet mornings, and milestones.
+                </p>
+            </article>
+            <article class="p-7 rounded-2xl bg-parchment border border-gold/35 shadow-sm">
+                <span class="font-sans text-[11px] uppercase tracking-widest text-terracotta font-semibold">03 &bull; Cinema</span>
+                <h3 class="font-display text-2xl font-bold text-indigoHooghly mt-2 mb-3">Satyajit Ray &amp; Classic Cinema</h3>
+                <p class="text-lg text-charcoal/85 leading-relaxed">
+                    From Satyajit Ray to golden-era Bengali auteurs, Bengalis cherish humanist storytelling that finds poetry in ordinary courtyards, glances, and moral choices.
+                </p>
+            </article>
+            <article class="p-7 rounded-2xl bg-parchment border border-gold/35 shadow-sm">
+                <span class="font-sans text-[11px] uppercase tracking-widest text-terracotta font-semibold">04 &bull; Conversation</span>
+                <h3 class="font-display text-2xl font-bold text-indigoHooghly mt-2 mb-3">Adda &amp; Debate</h3>
+                <p class="text-lg text-charcoal/85 leading-relaxed">
+                    Adda turns sidewalks and bookshops into salons. Bengalis cherish spirited dialogue over tea and books as an art form that keeps minds sharp and friendships close.
+                </p>
+            </article>
+            <article class="p-7 rounded-2xl bg-parchment border border-gold/35 shadow-sm">
+                <span class="font-sans text-[11px] uppercase tracking-widest text-terracotta font-semibold">05 &bull; Celebration</span>
+                <h3 class="font-display text-2xl font-bold text-indigoHooghly mt-2 mb-3">Durga Puja &amp; Festivals</h3>
+                <p class="text-lg text-charcoal/85 leading-relaxed">
+                    Autumn brings the city alive with pandals, dhaak drums, and lights. Bengalis cherish community, artistry, and homecoming when families gather under one radiant sky.
+                </p>
+            </article>
+            <article class="p-7 rounded-2xl bg-parchment border border-gold/35 shadow-sm">
+                <span class="font-sans text-[11px] uppercase tracking-widest text-terracotta font-semibold">06 &bull; Streetfood &amp; Sweetness</span>
+                <h3 class="font-display text-2xl font-bold text-indigoHooghly mt-2 mb-3">Puchka, Rolls &amp; Mishti</h3>
+                <p class="text-lg text-charcoal/85 leading-relaxed">
+                    Crisp puchka, kathi rolls, warm rosogolla, and earthen cups of mishti doi define generosity. Bengalis cherish hospitality and shared tables where no guest leaves empty-handed.
+                </p>
+            </article>
+            <article class="p-7 rounded-2xl bg-parchment border border-gold/35 shadow-sm md:col-span-2 lg:col-span-3">
+                <span class="font-sans text-[11px] uppercase tracking-widest text-terracotta font-semibold">07 &bull; Night Life</span>
+                <h3 class="font-display text-2xl font-bold text-indigoHooghly mt-2 mb-3">Park Street &amp; Evening Glow</h3>
+                <p class="text-lg text-charcoal/85 leading-relaxed">
+                    Along Park Street, live jazz, bakeries, and festive illuminations carry the city past midnight. Bengalis cherish glowing avenues, music, and late-evening warmth as a joyful finale to the day.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     3. UNIFIED GALLERY OF HERITAGE LANDMARKS
+=========================================== -->
+<section id="landmarks" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10 reveal">
+            <p class="font-sans text-xs uppercase tracking-[0.25em] text-terracotta mb-2">Chapter II &bull; History of Kolkata</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-indigoHooghly">Heritage Landmarks</h2>
+            <div class="ornament-divider mt-4">
+                <span class="text-gold text-sm">&#10022;</span>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="max-w-md mx-auto mb-7 no-print reveal">
+            <label for="landmark-search" class="sr-only">Search heritage landmarks</label>
+            <div class="relative">
+                <input
+                        id="landmark-search"
+                        type="text"
+                        placeholder="Search a landmark (e.g., Victoria, Prinsep, Tagore)..."
+                        class="w-full px-5 py-3 rounded-full bg-parchment border border-gold/50 text-charcoal placeholder:text-charcoal/45 font-sans text-sm focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 shadow-sm"
+                >
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12 no-print reveal" role="tablist" aria-label="Filter heritage landmarks">
+            <button class="filter-pill active font-sans text-xs uppercase tracking-wider px-5 py-2.5 rounded-full border border-indigoHooghly/30 text-indigoHooghly hover:border-indigoHooghly transition-colors" data-filter="all">All</button>
+            <button class="filter-pill font-sans text-xs uppercase tracking-wider px-5 py-2.5 rounded-full border border-indigoHooghly/30 text-indigoHooghly hover:border-indigoHooghly transition-colors" data-filter="colonial">Colonial &amp; Civic</button>
+            <button class="filter-pill font-sans text-xs uppercase tracking-wider px-5 py-2.5 rounded-full border border-indigoHooghly/30 text-indigoHooghly hover:border-indigoHooghly transition-colors" data-filter="bridges">Bridges &amp; Riverfront</button>
+            <button class="filter-pill font-sans text-xs uppercase tracking-wider px-5 py-2.5 rounded-full border border-indigoHooghly/30 text-indigoHooghly hover:border-indigoHooghly transition-colors" data-filter="sports">Sports</button>
+            <button class="filter-pill font-sans text-xs uppercase tracking-wider px-5 py-2.5 rounded-full border border-indigoHooghly/30 text-indigoHooghly hover:border-indigoHooghly transition-colors" data-filter="spiritual">Spiritual &amp; Cultural</button>
+        </div>
+
+        <!-- Landmarks Grid -->
+        <div id="landmarks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        <p id="no-results" class="hidden text-center text-xl text-charcoal/70 italic mt-10">No landmarks matched your search. Try clearing the search box.</p>
+    </div>
+</section>
+
+<!-- ==========================================
+     4. DRIVE-PASS ROUTE TIMELINE (SIMPLE)
+=========================================== -->
+<section id="itinerary" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-parchmentDark/75 border-y border-gold/25">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10 reveal">
+            <p class="font-sans text-xs uppercase tracking-[0.25em] text-terracotta mb-2">Chapter III &bull; Drive-Pass Route</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-indigoHooghly">Drive-Pass Route Timeline</h2>
+        </div>
+
+        <div id="timeline-container" class="relative border-l-2 border-gold/60 ml-4 sm:ml-6 space-y-5 reveal"></div>
+    </div>
+</section>
+
+<!-- ==========================================
+     5. WHAT YOU WILL TAKE AWAY FROM KOLKATA
+=========================================== -->
+<section id="takeaways" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-indigoHooghly text-parchment">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12 reveal">
+            <p class="font-sans text-xs uppercase tracking-[0.25em] text-goldLight mb-2">Chapter IV &bull; Keepsake Memories</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-parchment">What You Will Take Away from Kolkata</h2>
+            <div class="ornament-divider mt-4">
+                <span class="text-goldLight text-sm">&#10022;</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+            <div class="p-7 rounded-2xl bg-indigoLight/60 border border-gold/30">
+                <p class="font-sans text-xs uppercase tracking-widest text-goldLight mb-2">Warmth</p>
+                <h3 class="font-display text-2xl font-bold mb-2">The Art of Belonging</h3>
+                <p class="text-parchment/85 text-lg leading-relaxed">
+                    The feeling that you were never just a visitor, but family welcomed home with open hearts.
+                </p>
+            </div>
+            <div class="p-7 rounded-2xl bg-indigoLight/60 border border-gold/30">
+                <p class="font-sans text-xs uppercase tracking-widest text-goldLight mb-2">Wonder</p>
+                <h3 class="font-display text-2xl font-bold mb-2">Living History</h3>
+                <p class="text-parchment/85 text-lg leading-relaxed">
+                    Seeing centuries coexist effortlessly &mdash; grand cathedrals beside sacred temples, poetry beside roaring stadiums.
+                </p>
+            </div>
+            <div class="p-7 rounded-2xl bg-indigoLight/60 border border-gold/30">
+                <p class="font-sans text-xs uppercase tracking-widest text-goldLight mb-2">Whisper</p>
+                <h3 class="font-display text-2xl font-bold mb-2">Unspoken Magic</h3>
+                <p class="text-parchment/85 text-lg leading-relaxed">
+                    The breeze off the river, distant bells, and the calm grace of a city that speaks softly when you really listen.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     FOOTER
+=========================================== -->
+<footer class="py-12 px-4 text-center bg-parchment border-t border-gold/30">
+    <p class="font-display italic text-2xl text-indigoHooghly mb-2">Michelle &amp; Sumedh</p>
+    <p class="font-sans text-xs uppercase tracking-[0.2em] text-terracotta mb-3">A Kolkata Heritage Chronicle &bull; With Love</p>
+    <p class="text-charcoal/70 text-base">May your first journey to Kolkata be filled with joy, discovery, and timeless memories.</p>
+</footer>
+
+<!-- ==========================================
+     LANDMARK DETAIL MODAL
+=========================================== -->
+<div id="landmark-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-indigoHooghly/75 backdrop-blur-sm no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-parchment border border-gold/60 shadow-2xl">
+        <button id="close-modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-indigoHooghly text-parchment flex items-center justify-center hover:bg-terracotta transition-colors font-sans text-sm shadow-md" aria-label="Close modal">
+            &#10005;
+        </button>
+        <div id="modal-postcard" class="w-full overflow-hidden bg-parchmentDark border-b border-gold/35"></div>
+        <div class="p-6 sm:p-8">
+            <div class="flex flex-wrap gap-2 mb-3">
+                <span id="modal-year" class="font-sans text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-indigoHooghly text-goldLight font-semibold"></span>
+                <span id="modal-category" class="font-sans text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-terracotta text-parchment font-semibold"></span>
+            </div>
+            <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-indigoHooghly mb-3"></h3>
+            <p id="modal-history" class="text-lg sm:text-xl text-charcoal/90 leading-relaxed mb-5"></p>
+            <div class="p-4 rounded-xl bg-parchmentDark border border-gold/45">
+                <p class="font-sans text-[11px] uppercase tracking-widest text-terracotta font-semibold mb-1">&#10022; Fun Fact</p>
+                <p id="modal-funfact" class="text-base sm:text-lg text-charcoal/85 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================
+     JAVASCRIPT: BESPOKE SVG POSTCARD FACTORY + DATA
+=========================================== -->
+<script>
+    /**
+     * Local photographs where available, with Wikimedia Commons URLs for landmarks
+     * that do not yet have a local image.
+     */
+    const landmarkImages = {
+        'st-pauls': 'images/St. Paul\'s Cathedral.jpeg',
+        'victoria-memorial': 'images/Victoria Memorial.jpeg',
+        'race-course': 'images/Race Course.jpeg',
+        'fort-william': 'images/Fort William.jpeg',
+        'prinsep-ghat': 'images/Prinsep Ghat.jpeg',
+        'vidyasagar-setu': 'images/2nd Hooghly Bridge.jpeg',
+        'eden-gardens': 'images/Eden Gardens.jpg',
+        'mohun-bagan': 'images/Mohun Bagan Club.jpg',
+        'east-bengal': 'images/East Bengal Club.jpeg',
+        'akashvani': 'images/Akashvani Bhawan.jpg',
+        'raj-bhavan': 'images/Governor House.jpg',
+        'shaheed-minar': 'images/Shaheed Minar.jpeg',
+        'howrah-bridge': 'images/Howrah Bridge.jpeg',
+        'writers-building': 'images/Writers\' Building.jpg',
+        'indian-museum': 'images/Indian Museum.jpeg',
+        'marble-palace': 'images/Marble Palace.jpg',
+        'jorasanko': 'images/Jorasanko Thakur Bari.jpg',
+        'kalighat-temple': 'images/Kalighat Temple.jpg',
+        'dakshineswar': 'images/Dakshineswar Kali Temple.png',
+        'belur-math': 'images/Belur Math.jpeg',
+        'st-johns': 'images/St. John\'s Church.avif',
+        'town-hall': 'images/Town Hall.jpeg',
+        'metcalfe-hall': 'images/Metcalfe Hall.jpg',
+        'national-library': 'images/National Library.jpg',
+        'coffee-house': 'images/Indian Coffee House.jpg',
+        'nakhoda-mosque': 'images/Nakhoda Mosque.jpg',
+        'botanical-gardens': 'images/Botanical Garden.jpg',
+        'alipore-zoo': 'images/Alipore Zoo.png',
+    };
+
+    /**
+     * Renders a real photograph for each landmark card and detail modal with safe fallback.
+     */
+    function createLandmarkImageHTML(item, isModal = false) {
+        const imgUrl = landmarkImages[item.id] || `https://placehold.co/800x450/F2EAE0/1B2A4A?text=${encodeURIComponent(item.name)}`;
+        const fallbackUrl = `https://placehold.co/800x450/F2EAE0/1B2A4A?text=${encodeURIComponent(item.name)}`;
+        const heightClass = isModal ? 'h-64 sm:h-80' : 'aspect-[16/9]';
+        const containImage = ['eden-gardens', 'shaheed-minar', 'alipore-zoo'].includes(item.id);
+        const fitClass = containImage ? 'object-contain' : 'object-cover';
+        const hoverClass = !isModal && !containImage ? 'group-hover:scale-105' : '';
+        return `
+            <div class="relative w-full ${heightClass} bg-parchmentDark overflow-hidden">
+                <img
+                    src="${imgUrl}"
+                    alt="${item.name.replace(/"/g, '&quot;')}"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="w-full h-full ${fitClass} transition-transform duration-500 ${hoverClass}"
+                    data-fallback="${fallbackUrl}"
+                >
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-indigoHooghly/90 text-goldLight font-sans text-[10px] font-semibold tracking-wider uppercase shadow-sm">
+                    Est. ${item.year}
+                </span>
+            </div>
+        `;
+    }
+
+    // Scenic highlights in route order (no East Bengal Club in timeline)
+    const drivePassOrder = [
+        {
+            id: 'st-pauls',
+            name: "St. Paul's Cathedral",
+            year: "1847",
+            category: "spiritual",
+            categoryLabel: "Spiritual & Cultural",
+            shortDesc: "Asia's first Episcopal church, celebrated for its Indo-Gothic spire and serene stained-glass sanctuary.",
+            history: "Consecrated in 1847 after decades of planning, St. Paul's Cathedral anchors the southeastern edge of the Maidan. Designed in an Indo-Gothic style to withstand Kolkata's fierce monsoons and heat, its tall spire rises gracefully above quiet tropical gardens.",
+            tip: "Look left as you round the corner onto Cathedral Road—the white spire framed by green banyan trees is stunning in morning light.",
+            funFact: "Its original tower fell in the 1897 earthquake and was later rebuilt after the 1934 tremor, modeled after Canterbury Cathedral's Bell Harry Tower."
+        },
+        {
+            id: 'victoria-memorial',
+            name: "Victoria Memorial",
+            year: "1921",
+            category: "colonial",
+            categoryLabel: "Colonial & Civic",
+            shortDesc: "Kolkata's crowning white Makrana marble monument reflected in tranquil gardens and lotus pools.",
+            history: "Conceived by Lord Curzon and opened in 1921, this majestic monument blends British neoclassical symmetry with Mughal architectural flourishes. It was crafted from the very same white Makrana marble quarried in Rajasthan for the Taj Mahal, transported across India to rise beside the Maidan. Today its galleries house rare paintings, royal manuscripts, and centuries of Kolkata's visual history surrounded by 64 acres of lush gardens.",
+            funFact: "The 16-foot bronze Angel of Victory perched atop the central dome weighs 3 tons and actually rotates with the breeze on ball bearings."
+        },
+        {
+            id: 'race-course',
+            name: "Royal Calcutta Turf Club (Race Course)",
+            year: "1847",
+            category: "sports",
+            categoryLabel: "Sports",
+            shortDesc: "One of the oldest horse-racing venues in the world, framed by sweeping white grandstands.",
+            history: "Established in 1847, the Royal Calcutta Turf Club once governed horse racing across the entire Indian subcontinent and set the standards for equestrian sport in Asia. Its sweeping green oval sits right beside the Maidan, framed by gleaming white heritage grandstands built for comfort and spectacle. Every winter, the Calcutta Derby remains a cherished social tradition blending sporting excitement, vintage elegance, and cheering crowds.",
+            funFact: "Queen Elizabeth II attended the races here during her historic 1961 visit to Kolkata, watching from the white royal grandstand."
+        },
+        {
+            id: 'fort-william',
+            name: "Fort William",
+            year: "1781",
+            category: "colonial",
+            categoryLabel: "Colonial & Civic",
+            shortDesc: "A massive octagonal star-fortress hidden behind lush green ramparts beside the Hooghly River.",
+            history: "Completed in 1781 and named after King William III, Fort William was engineered as a massive octagonal star-fortress with thick brick ramparts and grassy glacis overlooking the Hooghly River. The vast open lawns of the Maidan surrounding it were cleared specifically to give its cannons an unobstructed line of sight. Today, this serene, tree-lined enclave serves as the Eastern Command headquarters of the Indian Army and preserves over two centuries of military heritage.",
+            funFact: "It is one of the very few major colonial forts in history from which not a single cannon shot was ever fired in battle."
+        },
+        {
+            id: 'prinsep-ghat',
+            name: "Prinsep Ghat",
+            year: "1843",
+            category: "bridges",
+            categoryLabel: "Bridges & Riverfront",
+            shortDesc: "A romantic white Palladian pavilion along the Hooghly River, beloved at golden hour.",
+            history: "Built in 1843 in memory of scholar and antiquarian James Prinsep—who famously deciphered the ancient Brahmi script of Emperor Ashoka—this graceful Palladian pavilion stands right along the banks of the Hooghly River. For generations, it served as a welcoming landing stage for travelers arriving in Kolkata by ship. Today, its fluted white columns, riverside promenade, and drifting wooden boats make it one of the city's most enchanting spots at sunset.",
+            funFact: "The pavilion was restored in 2001 and remains a favorite spot for evening strolls, musicians, and sunset photographers."
+        },
+        {
+            id: 'vidyasagar-setu',
+            name: "2nd Hooghly Bridge (Vidyasagar Setu)",
+            year: "1992",
+            category: "bridges",
+            categoryLabel: "Bridges & Riverfront",
+            shortDesc: "A soaring, harp-like cable-stayed bridge glowing over the river at twilight.",
+            history: "Opened in 1992 and named after the celebrated 19th-century scholar and social reformer Ishwar Chandra Vidyasagar, Vidyasagar Setu gracefully links Kolkata and Howrah across the Hooghly River. Engineered as one of India's longest cable-stayed bridges, its twin pylons soar into the skyline with symmetrical steel cables stretching down like a giant harp. At twilight, the illuminated bridge offers sweeping panoramic views of the river, Fort William, and the glowing city beyond.",
+            funFact: "152 steel cables fan out symmetrically from its twin 127-meter pylons to hold the roadway suspended over the Hooghly."
+        },
+        {
+            id: 'eden-gardens',
+            name: "Eden Gardens",
+            year: "1864",
+            category: "sports",
+            categoryLabel: "Sports",
+            shortDesc: "The hallowed 'Mecca of Indian Cricket', echoing with decades of unforgettable roars.",
+            history: "Established in 1864 and named after the Eden sisters of Lord Auckland, Eden Gardens is India's oldest and most storied cricket stadium. Over the decades it has hosted iconic Test matches, dramatic World Cup finals, and unforgettable moments that shaped cricket history. Stepping near its towering floodlights and emerald outfield, you can still feel the electric reverence that generations of fans hold for this legendary ground.",
+            funFact: "Before modern seating renovations, Eden Gardens famously squeezed over 100,000 roaring fans inside for big matches."
+        },
+        {
+            id: 'mohun-bagan',
+            name: "Mohun Bagan Club",
+            year: "1889",
+            category: "sports",
+            categoryLabel: "Sports",
+            shortDesc: "Asia's oldest existing football club and a proud symbol of Kolkata's sporting spirit.",
+            history: "Founded in 1889 in North Kolkata before moving to the lush green grounds of the Maidan, Mohun Bagan is Asia's oldest existing football club. The club etched itself permanently into Indian history in 1911 when its barefoot team defeated the East Yorkshire Regiment to win the IFA Shield—sparking jubilant celebrations across all of Bengal. Even today, its iconic green-and-maroon colors symbolize resilience, pride, and the deep love Kolkata holds for the beautiful game.",
+            funFact: "In 1989, the club was honored with the title 'National Club of India' during its centenary celebrations."
+        },
+        {
+            id: 'akashvani',
+            name: "Akashvani Bhawan",
+            year: "1958",
+            category: "spiritual",
+            categoryLabel: "Spiritual & Cultural",
+            shortDesc: "The storied radio house whose dawn broadcasts shaped Bengal's cultural memory.",
+            history: "Opened in its present Eden Gardens home in 1958, Akashvani Kolkata (All India Radio) has been the defining voice of Bengal's music, drama, news, and poetry for generations. From classic radio plays to unforgettable musical recitals by legendary maestros, its studios have carried the cultural heartbeat of Kolkata into millions of homes. Passing its mid-century facade evokes a nostalgic era when families gathered around wooden radios together every morning.",
+            funFact: "Every autumn at 4:00 AM on Mahalaya, millions wake up to listen to Birendra Krishna Bhadra's immortal 1931 radio chant, 'Mahishasuramardini'."
+        },
+        {
+            id: 'raj-bhavan',
+            name: "Governor House (Raj Bhavan)",
+            year: "1803",
+            category: "colonial",
+            categoryLabel: "Colonial & Civic",
+            shortDesc: "A grand neoclassical palace inspired by Kedleston Hall in Derbyshire, England.",
+            history: "Built in 1803 as Government House for the Governor-General of India, Raj Bhavan was modeled after Kedleston Hall in Derbyshire, England. It served as the grand seat of power in British India until the capital moved to Delhi in 1911, hosting pivotal decisions and lavish imperial banquets in its marble halls. Today, set amid manicured 27-acre gardens and ceremonial lion-crowned gates, it serves as the official residence of the Governor of West Bengal.",
+            funFact: "Its vast marble ballroom once hosted lavish imperial banquets lit by sparkling crystal chandeliers."
+        },
+        {
+            id: 'shaheed-minar',
+            name: "Shaheed Minar",
+            year: "1828",
+            category: "colonial",
+            categoryLabel: "Colonial & Civic",
+            shortDesc: "A towering 48-meter column overlooking the Maidan, uniting Egyptian, Syrian, and Turkish styles.",
+            history: "Originally erected in 1828 as the Ochterlony Monument, this striking 48-meter tower blends Egyptian base proportions, a Syrian fluted column, and a Turkish dome at the summit. In 1969 it was rededicated as Shaheed Minar ('Martyrs' Tower') to honor the brave freedom fighters who sacrificed their lives for India's independence. Rising cleanly above the northern edge of the Maidan, it stands as both an architectural curiosity and a lasting tribute to courage.",
+            funFact: "A winding iron staircase of 223 steps climbs inside the hollow shaft to its panoramic summit."
+        },
+        {
+            id: 'howrah-bridge',
+            name: "Howrah Bridge (Rabindra Setu)",
+            year: "1943",
+            category: "bridges",
+            categoryLabel: "Bridges & Riverfront",
+            shortDesc: "Kolkata's colossal steel cantilever icon—built without a single nut or bolt.",
+            history: "Commissioned in 1943 and renamed Rabindra Setu after Rabindranath Tagore in 1965, Howrah Bridge is the unmistakable steel symbol of Kolkata. Engineered as a balanced cantilever bridge spanning the Hooghly River, it was constructed from 26,500 tons of high-tensile steel held together by rivets rather than nuts or bolts. Watching the endless flow of commuters, flower-sellers, and yellow taxis beneath its towering illuminated arches is an unforgettable Kolkata sight.",
+            funFact: "Over 100,000 vehicles and 150,000 pedestrians cross it daily, making it one of the busiest cantilever bridges on Earth."
+        }
+    ];
+
+    const eastBengalLandmark = {
+        id: 'east-bengal',
+        name: "East Bengal Club",
+        year: "1920",
+        category: "sports",
+        categoryLabel: "Sports",
+        shortDesc: "The legendary red-and-gold powerhouse at the heart of the iconic Kolkata Derby.",
+        history: "Born in 1920, East Bengal quickly became a popular football clubs, winning tournaments and building one of the passionate fanbases in world sport.",
+        funFact: "The Kolkata Derby between East Bengal and Mohun Bagan routinely draws crowds rivaling the world's fiercest football rivalries."
+    };
+
+    // 13 Additional Heritage Treasures
+    const additionalLandmarks = [
+        {
+            id: 'writers-building',
+            name: "Writers' Building",
+            year: "1777",
+            category: "colonial",
+            categoryLabel: "Colonial & Civic",
+            shortDesc: "The stately crimson-red administrative landmark anchoring historic BBD Bagh.",
+            history: "Built in 1777 to house the junior clerks ('writers') of the British East India Company, its sprawling 150-meter Greco-Roman facade later became the secretariat of West Bengal.",
+            funFact: "The statue of Minerva stands proudly atop its central pediment, watching over Dalhousie Square."
+        },
+        {
+            id: 'indian-museum',
+            name: "Indian Museum",
+            year: "1814",
+            category: "spiritual",
+            categoryLabel: "Spiritual & Cultural",
+            shortDesc: "The oldest and largest multidisciplinary museum in India and the Asia-Pacific.",
+            history: "Founded in 1814 by the Asiatic Society of Bengal, the Indian Museum houses extraordinary treasures including ancient Buddhist sculptures, Mughal paintings, fossils, and an Egyptian mummy.",
+            funFact: "Locals affectionately call it 'Jadu Ghar'—meaning 'House of Magic'."
+        },
+        {
+            id: 'marble-palace',
+            name: "Marble Palace",
+            year: "1835",
+            category: "colonial",
+            categoryLabel: "Colonial & Civic",
+            shortDesc: "A dazzling 19th-century neoclassical mansion filled with European art and antiques.",
+            history: "Constructed in 1835 by Raja Rajendra Mullick, this opulent North Kolkata residence features 126 different kinds of marble, Belgian glass mirrors, and original paintings by Rubens and Reynolds.",
+            funFact: "Descendants of the Mullick family still live inside the palace today."
+        },
+        {
+            id: 'jorasanko',
+            name: "Jorasanko Thakur Bari",
+            year: "1784",
+            category: "spiritual",
+            categoryLabel: "Spiritual & Cultural",
+            shortDesc: "The ancestral crimson-walled home and birthplace of Rabindranath Tagore.",
+            history: "Built in 1784 by Prince Dwarkanath Tagore, this historic courtyard mansion was the cradle of the Bengal Renaissance and the place where Rabindranath Tagore was born and passed away.",
+            funFact: "Today it houses Rabindra Bharati University and a moving museum dedicated to Tagore's poetry, paintings, and letters."
+        },
+        {
+            id: 'kalighat-temple',
+            name: "Kalighat Temple",
+            year: "1809",
+            category: "spiritual",
+            categoryLabel: "Spiritual & Cultural",
+            shortDesc: "One of the sacred Shakti Peethas, giving the city of Kolkata its ancient spirit.",
+            history: "The present temple structure was completed in 1809 in traditional Bengali 'aat-chala' style, though worship at this riverside site dates back centuries. It is one of the 51 revered Shakti Peethas.",
+            funFact: "The traditional Kalighat 'patachitra' scroll paintings born around the temple bazaar are prized in museums worldwide."
+        },
+        {
+            id: 'dakshineswar',
+            name: "Dakshineswar Kali Temple",
+            year: "1855",
+            category: "spiritual",
+            categoryLabel: "Spiritual & Cultural",
+            shortDesc: "A magnificent nine-spired temple rising over the eastern bank of the Hooghly.",
+            history: "Built in 1855 by philanthropist Rani Rashmoni, Dakshineswar is celebrated for its association with the 19th-century mystic Sri Ramakrishna Paramahamsa and its twelve riverside Shiva shrines.",
+            funFact: "Its graceful 'navaratna' (nine-spired) architecture makes it one of Bengal's most iconic landmarks."
+        },
+        {
+            id: 'belur-math',
+            name: "Belur Math",
+            year: "1938",
+            category: "spiritual",
+            categoryLabel: "Spiritual & Cultural",
+            shortDesc: "A peaceful riverside sanctuary blending Hindu, Christian, and Islamic architecture.",
+            history: "Founded by Swami Vivekananda as the headquarters of the Ramakrishna Math and Mission, the present serene temple was consecrated in 1938 on the west bank of the Hooghly River.",
+            funFact: "Viewed from different angles, its domes and arches evoke a temple, a church, and a mosque—symbolizing universal harmony."
+        },
+        {
+            id: 'st-johns',
+            name: "St. John's Church",
+            year: "1787",
+            category: "spiritual",
+            categoryLabel: "Spiritual & Cultural",
+            shortDesc: "One of Kolkata's oldest public buildings, famed for its tranquil stone spire.",
+            history: "Consecrated in 1787 on land donated by Maharaja Naba Krishna Deb, St. John's served as Kolkata's first cathedral and houses Johann Zoffany's famous painting of The Last Supper.",
+            funFact: "In its quiet garden stands the octagonal mausoleum of Job Charnock, traditionally credited with founding colonial Calcutta."
+        },
+        {
+            id: 'town-hall',
+            name: "Town Hall",
+            year: "1813",
+            category: "colonial",
+            categoryLabel: "Colonial & Civic",
+            shortDesc: "A graceful Doric-pillared hall that hosted Kolkata's grandest civic gatherings.",
+            history: "Completed in 1813 by architect John Garstin using public lottery funds, Town Hall became the center of social life, literary readings, and historic public meetings throughout the 19th century.",
+            funFact: "Its upper banquet hall features gleaming teakwood floors built for royal balls."
+        },
+        {
+            id: 'metcalfe-hall',
+            name: "Metcalfe Hall",
+            year: "1844",
+            category: "colonial",
+            categoryLabel: "Colonial & Civic",
+            shortDesc: "An elegant colonnaded gem modeled after the ancient Temple of the Winds in Athens.",
+            history: "Built in 1844 along the Strand Road riverfront, Metcalfe Hall once housed the Calcutta Public Library and the Imperial Library before being restored as a vibrant cultural gallery.",
+            funFact: "Its thirty towering Corinthian columns surround the building on all four sides."
+        },
+        {
+            id: 'national-library',
+            name: "National Library",
+            year: "1903",
+            category: "colonial",
+            categoryLabel: "Colonial & Civic",
+            shortDesc: "India's largest library, nestled inside a leafy 30-acre historic estate in Alipore.",
+            history: "Belvedere House once served as the residence of Bengal's Governors before opening to readers as the National Library of India, holding over 2.2 million books and rare manuscripts.",
+            funFact: "Its grand arched reading room is a quiet sanctuary tucked inside one of Kolkata's greenest neighborhoods."
+        },
+        {
+            id: 'coffee-house',
+            name: "Indian Coffee House (College Street)",
+            year: "1876",
+            category: "spiritual",
+            categoryLabel: "Spiritual & Cultural",
+            shortDesc: "The legendary high-ceilinged haunt of poets, filmmakers, students, and endless adda.",
+            history: "Originally built as Albert Hall in 1876 and reborn as the Coffee House in 1942, its white-turbaned waiters have served coffee to icons like Satyajit Ray, Amartya Sen, and Mrinal Sen.",
+            funFact: "The ceiling fans still hum softly above tables where revolutions in Bengali poetry and cinema were debated."
+        },
+        {
+            id: 'nakhoda-mosque',
+            name: "Nakhoda Mosque",
+            year: "1926",
+            category: "spiritual",
+            categoryLabel: "Spiritual & Cultural",
+            shortDesc: "Kolkata's largest mosque, rising with intricate red sandstone domes and minarets.",
+            history: "Built in 1926 by the Cutchi Memon community, the grand gateway of Nakhoda Mosque is modeled after Emperor Akbar's tomb at Sikandra near Agra.",
+            funFact: "The mosque can welcome up to 10,000 worshippers at once and glows warmly in the lively Zakaria Street neighborhood."
+        },
+        {
+            id: 'botanical-gardens',
+            name: "Acharya Jagadish Chandra Bose Botanical Gardens",
+            year: "1787",
+            category: "colonial",
+            categoryLabel: "Colonial & Civic",
+            shortDesc: "A serene 270-acre botanical sanctuary home to the legendary Great Banyan Tree.",
+            history: "Established in 1787 on the west bank of the Hooghly River, these historic 270-acre botanical gardens were among the earliest scientific plant sanctuaries in Asia. Winding avenues shade rare orchids, giant water lilies, palms, and over 12,000 botanical specimens gathered from around the world. Its crowning marvel is the Great Banyan Tree, whose sprawling aerial roots form a peaceful living canopy that feels like wandering through a timeless natural cathedral.",
+            funFact: "Its Great Banyan Tree is over 250 years old and spreads across nearly 4 acres—looking like an entire forest all by itself!"
+        },
+        {
+            id: 'alipore-zoo',
+            name: "Alipore Zoo (Zoological Garden, Alipore)",
+            year: "1875",
+            category: "colonial",
+            categoryLabel: "Colonial & Civic",
+            shortDesc: "India's oldest formally stated zoological park, a beloved winter-morning tradition for generations.",
+            history: "Inaugurated in 1875 and opened to the public on New Year's Day 1876, the Zoological Garden at Alipore is India's oldest formally stated zoo. Spread across 45 leafy acres in southern Kolkata, its heritage enclosures, shaded walkways, and tranquil lakes have been a cherished weekend and winter-picnic destination for generations of Bengali families. Home to Royal Bengal tigers, elephants, and migratory birds, it remains a living window into wildlife conservation and the city's colonial-era civic history.",
+            funFact: "Alipore Zoo was once home to Adwaita, an Aldabra giant tortoise believed to have been around 255 years old when he passed away in 2006."
+        }
+    ];
+
+    // Combine all 27 landmarks grouped in exact order:
+    // Colonial & Civic -> Bridges & Riverfront -> Sports -> Spiritual & Cultural
+    const categoryOrder = {
+        colonial: 1,
+        bridges: 2,
+        sports: 3,
+        spiritual: 4
+    };
+    const allLandmarks = [
+        ...drivePassOrder.map((item, idx) => ({ ...item, num: idx + 1, isRouteItem: true })),
+        { ...eastBengalLandmark, num: 13, isRouteItem: false },
+        ...additionalLandmarks.map((item, idx) => ({ ...item, num: idx + 14, isRouteItem: false }))
+    ].sort((a, b) => (categoryOrder[a.category] || 99) - (categoryOrder[b.category] || 99));
+
+    const grid = document.getElementById('landmarks-grid');
+    const noResults = document.getElementById('no-results');
+    let currentFilter = 'all';
+    let currentQuery = '';
+
+    function renderGallery() {
+        grid.innerHTML = '';
+        const q = currentQuery.trim().toLowerCase();
+        const filtered = allLandmarks.filter(item => {
+            const matchesCat = currentFilter === 'all' || item.category === currentFilter;
+            const matchesText =
+                !q ||
+                item.name.toLowerCase().includes(q) ||
+                item.shortDesc.toLowerCase().includes(q) ||
+                item.categoryLabel.toLowerCase().includes(q) ||
+                item.year.includes(q);
+            return matchesCat && matchesText;
+        });
+
+        if (filtered.length === 0) {
+            noResults.classList.remove('hidden');
+            return;
+        }
+        noResults.classList.add('hidden');
+
+        filtered.forEach(item => {
+            const card = document.createElement('article');
+            card.className = 'landmark-card group cursor-pointer rounded-2xl overflow-hidden bg-parchment border border-gold/35 flex flex-col justify-between shadow-sm';
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            card.setAttribute('aria-label', `Open details for ${item.name}`);
+            card.innerHTML = `
+                <div>
+                    <div class="postcard-art w-full overflow-hidden border-b border-gold/25">
+                        ${createLandmarkImageHTML(item, false)}
+                    </div>
+                    <div class="p-6 pb-3">
+                        <p class="font-sans text-[11px] uppercase tracking-widest text-terracotta font-semibold mb-1">
+                            ${item.categoryLabel}
+                        </p>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-indigoHooghly leading-snug mb-2">${item.name}</h3>
+                        <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed">${item.shortDesc}</p>
+                    </div>
+                </div>
+                <div class="px-6 py-4 mt-2 border-t border-gold/20 flex items-center justify-between font-sans text-xs uppercase tracking-wider text-terracotta font-medium">
+                    <span>Story &amp; Fun Fact</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </div>
+            `;
+            const imgEl = card.querySelector('img');
+            if (imgEl) {
+                imgEl.onerror = function () {
+                    this.onerror = null;
+                    this.src = this.dataset.fallback;
+                };
+            }
+            card.addEventListener('click', () => openModal(item));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openModal(item);
+                }
+            });
+            grid.appendChild(card);
+        });
+    }
+
+    // Render Simple Drive-Pass Route Timeline (no East Bengal Club)
+    const timelineContainer = document.getElementById('timeline-container');
+    drivePassOrder.forEach((item, idx) => {
+        const fullItem = { ...item, num: idx + 1, isRouteItem: true };
+        const row = document.createElement('div');
+        row.className = 'relative pl-8 sm:pl-10';
+        row.innerHTML = `
+            <span class="absolute -left-[15px] top-1 w-7 h-7 rounded-full bg-terracotta text-parchment font-sans text-xs font-bold flex items-center justify-center border-2 border-parchment shadow-sm">
+                ${idx + 1}
+            </span>
+            <div class="p-4 sm:p-5 rounded-xl bg-parchment border border-gold/35 shadow-sm hover:border-terracotta/60 transition-colors cursor-pointer">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-display text-xl font-bold text-indigoHooghly">${item.name}</h3>
+                    <span class="font-sans text-[11px] uppercase tracking-wider text-terracotta font-semibold">Est. ${item.year}</span>
+                </div>
+            </div>
+        `;
+        row.querySelector('div').addEventListener('click', () => openModal(fullItem));
+        timelineContainer.appendChild(row);
+    });
+
+    // Search & Filter Events
+    document.getElementById('landmark-search').addEventListener('input', (e) => {
+        currentQuery = e.target.value;
+        renderGallery();
+    });
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderGallery();
+        });
+    });
+
+    // Modal Logic
+    const modal = document.getElementById('landmark-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+
+    function openModal(item) {
+        const modalPostcard = document.getElementById('modal-postcard');
+        modalPostcard.innerHTML = createLandmarkImageHTML(item, true);
+        const modalImg = modalPostcard.querySelector('img');
+        if (modalImg) {
+            modalImg.onerror = function () {
+                this.onerror = null;
+                this.src = this.dataset.fallback;
+            };
+        }
+        document.getElementById('modal-year').textContent = `Built ${item.year}`;
+        document.getElementById('modal-category').textContent = item.categoryLabel;
+        document.getElementById('modal-title').textContent = item.name;
+        document.getElementById('modal-history').textContent = item.history;
+        document.getElementById('modal-funfact').textContent = item.funFact;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+
+    // Initialize
+    renderGallery();
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
